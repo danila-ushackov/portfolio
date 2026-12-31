@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Данила Ушаков, кинооператор</title>
+<link rel="preconnect" href="https://player.vimeo.com">
+<link rel="preconnect" href="https://f.vimeocdn.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400&family=Oranienbaum&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#020a0f;--fg:#eef1f2;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:var(--bg);color:var(--fg);font:300 clamp(13px,1.05vw,17px)/1.45 Manrope,Arial,sans-serif;touch-action:none}
+a{color:inherit;text-decoration:none}a:hover{opacity:.65}
+#track{position:relative;height:100%;overflow:hidden}
+.slide{position:absolute;inset:0;overflow:hidden;transition:transform .9s cubic-bezier(.7,0,.2,1)}
+.slide::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#000a,transparent 25%,transparent 70%,#000b)}
+.row{display:flex;height:100%}
+.cell{position:relative;flex:1;container-type:size;overflow:hidden}
+.media{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100cqw,177.78cqh);height:max(100cqh,56.25cqw);background:center/cover;filter:brightness(.45);transition:filter .4s}
+.v .media{width:max(100cqw,56.25cqh);height:max(100cqh,177.78cqw)}
+.playing .media{filter:none}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity .25s}
+iframe.on{opacity:1}
+h1{position:absolute;z-index:1;left:4vw;right:4vw;top:50%;transform:translateY(-50%);text-align:center;white-space:pre;font:400 4.6vw/1.2 Oranienbaum,serif;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 0 30px #000;transition:opacity .4s}
+.trio .cell+.cell{border-left:2px solid var(--bg)}
+.trio h1{left:1vw;right:1vw;white-space:normal;font-size:2.2vw;letter-spacing:.08em;opacity:0}
+.trio .cell:hover h1,.trio .cell:focus-within h1{opacity:1}
+@media(hover:none){.trio h1{opacity:1}}
+.cell.playing h1,.trio .cell.playing h1{opacity:0}
+header{position:fixed;z-index:3;top:0;left:0;right:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:2.2vw 7vw;text-transform:uppercase;gap:16px}
+nav{display:flex;gap:2.4vw}
+.logo{font:2.6em Oranienbaum,serif}
+.phone{justify-self:end}
+.side{position:fixed;z-index:3;bottom:9%;width:19vw;min-width:200px;font-size:.92em}
+.p1{left:7vw}.p2{right:7vw}
+.bar{position:fixed;z-index:3;left:50%;bottom:24px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;white-space:nowrap}
+button{font:inherit;color:var(--fg);background:#0007;border:1px solid #fff6;padding:9px 16px;cursor:pointer}
+button:disabled{opacity:.3;cursor:default}
+@media(max-width:760px){
+.media{width:100cqw;height:56.25cqw}.v .media{width:100cqw;height:177.78cqw}
+header{grid-template-columns:1fr;justify-items:center;padding:16px;gap:8px}
+.logo{order:-1}.phone{justify-self:center}nav{gap:18px}
+h1{top:auto;bottom:22%;transform:none;font-size:6vw;letter-spacing:.06em}
+.trio h1{left:4px;right:4px;bottom:18%;font-size:3vw}
+.side{display:none}
+}
+@media(prefers-reduced-motion:reduce){.slide{transition:none}}
+h1{transition:opacity .4s,transform .6s ease}
+@media(hover:hover) and (min-width:761px){
+.cell h1:hover{transform:translateY(-50%) scale(1.05)}
+}
+h1{pointer-events:none}
+h1 span{pointer-events:auto;cursor:pointer}
+.playing h1 span{pointer-events:none}
+.playing{cursor:pointer}
+.logo{font-size:1.9em;white-space:nowrap}
+.arrow{position:fixed;z-index:3;top:50%;transform:translateY(-50%);background:none;border:0;padding:16px 12px;opacity:.7;line-height:0}
+.arrow:hover{opacity:1}
+.prev{left:1vw}.next{right:1vw}
+.arrow svg{width:18px;height:36px;fill:none;stroke:currentColor;stroke-width:1.2}
+body::after{content:"";position:fixed;inset:0;z-index:10;background:#000;pointer-events:none;animation:fade 1.5s ease .2s forwards}
+@keyframes fade{to{opacity:0;visibility:hidden}}
+dialog{touch-action:auto;overflow-wrap:anywhere;padding:16px;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:#000a;color:var(--fg);font-size:1.4em;text-align:center}
+dialog[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;animation:show .4s ease}
+dialog::backdrop{background:transparent}
+dialog h2{font:400 2em Oranienbaum,serif;text-transform:uppercase;letter-spacing:.14em}
+.close{position:absolute;top:20px;right:20px;border:0;background:none}
+@keyframes show{from{opacity:0}}
+body.menu #track h1{opacity:0}
+dialog[open].closing{animation:hide .4s ease forwards;pointer-events:none}
+@keyframes hide{to{opacity:0}}
+dialog{overflow-y:auto;touch-action:pan-y}
+dialog[open]{justify-content:safe center}
+dialog h2{flex:none}
+#works[open]{gap:10px;font-size:1.1em}
+#works h2{font-size:1.6em;margin-bottom:8px}
+#works .item{flex:none;background:none;border:0;padding:2px 8px}
+#works .item:hover{opacity:.65}
+iframe.native{pointer-events:auto}
+.grid{flex:none;width:min(960px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+#works .item{padding:0;font-size:.85em;align-self:start}
+#works .item i{display:block;aspect-ratio:16/9;background:#111 center/cover no-repeat;margin-bottom:6px}
+#works .item.tall i{background-size:contain}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+.right{justify-self:end}
+.grid{display:flex;flex-wrap:wrap;justify-content:center}
+.grid .item{width:calc((100% - 48px)/4)}
+@media(max-width:760px){header{grid-template-columns:1fr 1fr}.logo{grid-column:1/-1}.right{justify-self:center}.grid .item{width:calc((100% - 12px)/2)}}
+.cell.loading::after{content:"";position:absolute;z-index:2;left:calc(50% - 26px);top:calc(50% - 26px);width:52px;height:52px;border-radius:50%;border:3px solid #fff3;border-top-color:#fff;animation:spin .9s linear infinite;pointer-events:none}
+.cell.paused::after{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* телефон горизонтально */
+@media(orientation:landscape) and (max-height:500px) and (pointer:coarse){
+header{grid-template-columns:1fr auto 1fr;padding:10px max(5vw,env(safe-area-inset-left))}
+.logo{order:0;grid-column:auto;font-size:1.5em}.right{justify-self:end}
+.media{width:max(100cqw,177.78cqh);height:max(100cqh,56.25cqw)}.v .media{width:max(100cqw,56.25cqh);height:max(100cqh,177.78cqw)}
+h1{top:50%;bottom:auto;transform:translateY(-50%);font-size:4.6vw}
+.trio h1{top:50%;bottom:auto;font-size:2.2vw}
+.side{display:none}.bar{bottom:8px}button{padding:6px 12px}
+dialog{font-size:1.1em;padding:10px}
+body.menu header{visibility:hidden}
+#works h2,dialog h2{font-size:1.3em;margin:0 0 6px}
+.grid .item{width:calc((100% - 48px)/4)}
+.close{top:6px!important;right:max(10px,env(safe-area-inset-right))!important}
+}
+/* телефон вертикально: просим повернуть */
+#rotate{display:none}
+@media(orientation:portrait) and (max-width:900px) and (pointer:coarse){
+#rotate{display:grid;place-content:center;gap:16px;position:fixed;inset:0;z-index:20;background:#000;text-align:center;padding:24px;font-size:18px}
+#rotate b{font:64px/1 sans-serif}
+dialog[open]{visibility:hidden}
+}
+</style>
+</head>
+<body>
+<header>
+  <nav><a id="link" href="#works">Портфолио</a></nav>
+  <a class="logo" href="https://www.instagram.com/ushackov_danil" target="_blank" rel="noopener">Данила Ушаков</a>
+  <nav class="right"><a id="open" href="#contacts">Контакты</a></nav>
+</header>
+<div id="rotate"><b aria-hidden="true">⟳</b>Поверните телефон горизонтально</div>
+<main id="track"></main>
+<dialog id="works" aria-label="Список роликов">
+  <button class="close" aria-label="Закрыть">✕</button>
+  <h2>Портфолио</h2>
+</dialog>
+<dialog id="contacts" aria-label="Контакты">
+  <button class="close" aria-label="Закрыть">✕</button>
+  <h2>Контакты</h2>
+  <a href="mailto:danila.ushackov@yandex.ru">danila.ushackov@yandex.ru</a>
+  <a href="https://vimeo.com/ushakovdanil" target="_blank" rel="noopener">vimeo.com/ushakovdanil</a>
+  <a href="https://www.instagram.com/ushackov_danil" target="_blank" rel="noopener">instagram.com/ushackov_danil</a>
+  <a href="tel:+79208600428">+7 (920) 860-04-28</a>
+  <a href="https://t.me/dankardan" target="_blank" rel="noopener">@dankardan</a>
+</dialog>
+<button class="arrow prev" aria-label="Предыдущий слайд"><svg viewBox="0 0 18 36"><path d="M16 2 2 18l14 16"/></svg></button>
+<button class="arrow next" aria-label="Следующий слайд"><svg viewBox="0 0 18 36"><path d="m2 2 14 16L2 34"/></svg></button>
+<p class="side p1">С радостью помогу воплотить вашу идею в жизнь и превратить её в выразительные и запоминающиеся кадры.</p>
+<p class="side p2">Музыкальные клипы, рекламные и промо-ролики.</p>
+<div class="bar">
+  <button id="sound">Включить звук</button>
+</div>
+<script src="https://player.vimeo.com/api/player.js"></script>
+<script>
+// [номер видео, ключ, обложка, название, вертикальное (1) или нет (0)]
+const works=[
+['1081840416','c102a016e1','2013185892-65cd3b5ce4d6edced895d338e80c2bc1798f6ffe25f47bc397d06d6f5578756b','Ruby Goon – Wow Now',0],
+['1081847096','eb36e9674d','2012769877-1f94430d1705b5cc77ef2b1af08738b4f09fc6b0f03a89b7239c98f9952c24a9','Realty Space',0],
+['1081909372','66dcd9759a','2012788258-b2906fafe7a4a9bb2384ea21b2517cdfe21b9d66cef4f6e3a0d8b17d4b9194a9','Рекламный ролик\nдля компании «Hook»',0],
+['754917127','6936079c94','1516715397-b9d2a9888a0a9dbd93f3965c610c4b92a1b65186230cb0f145f9ee1938db52e2','Mosaic',0],
+['1081886887','a93ae6bf31','2012769449-70fb8121211ab3388f95d6843ccf627c0351b4bb9ebbd19e2c00b46fa494649e','Промо ролик для вечеринки «Олег3»',1],
+['1081901423','6f4c1811eb','2012779823-490d4852941d6c8c40c0e918019e43ece0c5f98680c19cfc09291a0d26d3bae6','Имиджевый ролик для компании «Rooso»',1],
+['1081895550','58cd9527ea','2012796177-c9982beb7f0b80b6401b9218107ae2efc90ff6302110a014262bfa35866747e6','Сниппет на трек «Okeeey»',1],
+['1081889740','829295c312','2012768129-b5d0a0f4fac92b714d812bc9921838a8021369f1a4ba67a69e4662b1e9a3c590','Промо ролик для вечеринки «Олег»',1],
+['1081899038','17b2963931','2012775437-d02a605e5f81f34535a059beb1380587b3a16cbe257d99793415906534381ed8','Промо ролик для группы «Porto color»',1],
+['1081891565','dd1b8277b9','2012766498-898916fca00cc2253c11ebf97b9872a87d956c0b234a8430f352b454644d61ab','Промо ролик для вечеринки «Легкая атлетика»',1],
+['808440030','cf617a4bf9','1632987892-2388deb8109c88f9b014077252f8f580f58c63ae67592f12b2e2418b165a2151','Atletikalight 20.08.22',0]
+];
+const $=id=>document.getElementById(id),track=$('track');
+// горизонтальные ролики идут по одному на слайд, вертикальные по три
+const groups=[];
+works.forEach(w=>{const g=groups[groups.length-1];if(w[4]&&g&&g[0][4]&&g.length<3)g.push(w);else groups.push([w])});
+let cur=0,sound=false,active=null;
+const send=(f,method,value)=>f?.player?.[method](value)?.catch(()=>{});
+const label=()=>$('sound').textContent=sound?'Выключить звук':'Включить звук';
+const audio=f=>{send(f,'setMuted',!sound);send(f,'setVolume',sound?1:0)};
+const slides=groups.map(g=>{
+  const s=document.createElement('section');s.className='slide'+(g[0][4]?' v':'')+(g.length>1?' trio':'');
+  const row=document.createElement('div');row.className='row';s.append(row);track.append(s);
+  s.cells=g.map(w=>{
+    const c=document.createElement('div');c.className='cell';c.work=w;
+    c.innerHTML='<div class="media"></div><h1><span tabindex="0" role="button"></span></h1>';
+    c.children[0].style.backgroundImage=`url("https://i.vimeocdn.com/video/${w[2]}-d_1280?region=us")`;
+    const t=c.querySelector('span');t.textContent=w[3];
+    // свежее превью с Vimeo; если запрос не пройдёт, останется сохранённое
+    fetch(`https://vimeo.com/api/oembed.json?width=1280&url=${encodeURIComponent(`https://vimeo.com/${w[0]}/${w[1]}`)}`)
+      .then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+        const url=d.thumbnail_url.replace(/-d_[0-9x]+/,'-d_1280'),img=new Image();
+        img.onload=()=>{c.children[0].style.backgroundImage=`url("${url}")`;if(c.thumb)c.thumb.style.backgroundImage=`url("${url}")`};img.src=url;
+      }).catch(()=>{});
+    c.onclick=e=>{if(c===active)toggle(c);else if(e.target===t)play(c)};
+    t.onkeydown=e=>{if(e.key==='Enter')c===active?toggle(c):play(c)};
+    row.append(c);return c;
+  });
+  return s;
+});
+// плеер создаётся по клику, пока он грузится, видна обложка
+function load(c,controls){
+  if(c.querySelector('iframe'))return;
+  const [id,h,,title]=c.work,f=document.createElement('iframe');
+  f.allow='autoplay; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin';f.title=title;
+  f.src=`https://player.vimeo.com/video/${id}?h=${h}&autoplay=1&muted=${controls?1:0}&loop=1&autopause=0&playsinline=1&controls=${controls?1:0}&title=0&byline=0&portrait=0&quality=1080p`;
+  c.children[0].append(f);connect(f);
+}
+// повторное нажатие: пауза, следующее: продолжить
+function toggle(c){
+  send(c.querySelector('iframe'),c.classList.toggle('paused')?'pause':'play');
+}
+function stop(){
+  if(!active)return;
+  const f=active.querySelector('iframe');active.classList.remove('playing','loading');
+  active.classList.remove('paused');
+  f?.remove();clearTimeout(guard);
+  active=null;
+}
+let clicked=0,hands=false; // hands: звук переключили кнопкой
+let tick=0,guard=0;
+function fallback(c){
+  if(c!==active||c.classList.contains('paused')||tick)return;
+  c.querySelector('iframe')?.remove();load(c,true);
+  sound=false;label();c.classList.remove('loading');c.querySelector('iframe').classList.add('on','native');
+}
+function play(c){
+  if(c===active)return;
+  stop();active=c;tick=0;clearTimeout(guard);guard=setTimeout(()=>fallback(c),10000);c.classList.add('playing','loading');sound=true;clicked=Date.now();hands=false;label();load(c);
+  
+}
+// связь с плеером через официальный модуль Vimeo
+function connect(f){
+  if(!window.Vimeo)return;
+  const p=f.player=new Vimeo.Player(f),on=()=>f.closest('.cell')===active;
+  let first=true;
+  p.on('timeupdate',()=>{if(on()){
+    // ролик пошёл: включаем звук так же, как это делает кнопка
+    if(first&&!hands&&!f.classList.contains('native')){first=false;retried=false;sound=true;label();audio(f)}
+    tick=Date.now();f.classList.add('on');f.closest('.cell').classList.remove('loading')}});
+  p.ready().then(()=>p.getQualities()).then(list=>{
+    const rank=q=>q.id==='4k'?2160:q.id==='2k'?1440:parseInt(q.id)||0,best=list.sort((a,b)=>rank(b)-rank(a))[0];
+    if(best&&rank(best))return p.setQuality(best.id);
+  }).catch(()=>{});
+  p.ready().then(()=>{if(on()&&!f.closest('.cell').classList.contains('paused')){audio(f);p.play().catch(()=>{if(on()){sound=false;label();audio(f);send(f,'play')}})}});
+  // остановка не по клику: сначала пробуем продолжить со звуком, без звука только если браузер не разрешает
+  let retried=false;
+  const mute=()=>{if(on()){sound=false;label();audio(f);send(f,'play')}};
+  p.on('pause',()=>{
+    if(!on()||f.closest('.cell').classList.contains('paused')||!sound||f.classList.contains('native'))return;
+    if(retried)return mute();
+    retried=true;p.play().catch(mute);
+  });
+}
+function fit(){slides.forEach(s=>{if(s.cells.length>1)return;const h=s.querySelector('h1');h.style.fontSize='';
+  if(h.scrollWidth>h.clientWidth)h.style.fontSize=parseFloat(getComputedStyle(h).fontSize)*h.clientWidth/h.scrollWidth*.96+'px'})}
+function show(n){
+  const len=slides.length,half=Math.floor(len/2);
+  cur=(n%len+len)%len;stop();
+  slides.forEach((s,i)=>{
+    const pos=(i-cur+half+len)%len-half;
+    s.style.transition=s.pos===undefined||Math.abs(pos-s.pos)>1?'none':'';
+    s.style.transform=`translateX(${pos*100}%)`;s.pos=pos;
+    s.inert=i!==cur;
+  });
+}
+// одна прокрутка = один ролик, инерция тачпада не листает дальше
+let last=0,moved=0;
+addEventListener('wheel',e=>{
+  if(e.ctrlKey||document.querySelector('dialog[open]'))return;e.preventDefault();
+  const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY,now=Date.now();
+  if(Math.abs(d)>3&&now-moved>900&&(now-last>150||now-moved>1600)){moved=now;show(cur+Math.sign(d))}
+  last=now;
+},{passive:false});
+addEventListener('keydown',e=>{if(document.querySelector('dialog[open]'))return;if(['ArrowRight','ArrowDown','PageDown'].includes(e.key))show(cur+1);if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key))show(cur-1)});
+let x,y;
+addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(document.querySelector('dialog[open]'))return;const dx=x-e.changedTouches[0].clientX,dy=y-e.changedTouches[0].clientY,d=Math.abs(dx)>Math.abs(dy)?dx:dy;if(Math.abs(d)>50)show(cur+Math.sign(d))});
+document.querySelector('.prev').onclick=()=>show(cur-1);
+document.querySelector('.next').onclick=()=>show(cur+1);
+// окна «Портфолио» и «Контакты» с плавным закрытием
+function hide(box){
+  if(!box.open||box.classList.contains('closing'))return;
+  box.classList.add('closing');document.body.classList.remove('menu');
+  setTimeout(()=>box.close(),400);
+}
+[[$('link'),$('works')],[$('open'),$('contacts')]].forEach(([button,box])=>{
+  button.onclick=e=>{e.preventDefault();box.showModal();document.body.classList.add('menu')};
+  box.onclick=e=>{if(e.target===box||e.target.tagName==='H2'||e.target.closest('.close'))hide(box)};
+  box.oncancel=e=>{e.preventDefault();hide(box)};
+  box.onclose=()=>{box.classList.remove('closing');document.body.classList.remove('menu')};
+});
+const grid=document.createElement('div');grid.className='grid';$('works').append(grid);
+slides.forEach((s,i)=>s.cells.forEach(c=>{
+  const b=document.createElement('button');b.className=c.work[4]?'item tall':'item';
+  c.thumb=document.createElement('i');c.thumb.style.backgroundImage=c.children[0].style.backgroundImage;
+  b.append(c.thumb,c.work[3].replace('\n',' '));
+  b.onclick=()=>{hide($('works'));show(i);play(c)};
+  grid.append(b);
+}));
+// повернули вертикально: ставим ролик на паузу
+matchMedia('(orientation:portrait) and (max-width:900px) and (pointer:coarse)').addEventListener('change',e=>{if(e.matches&&active&&!active.classList.contains('paused'))toggle(active)});
+$('sound').onclick=()=>{hands=true;sound=!sound;label();if(active)audio(active.querySelector('iframe'))};
+addEventListener('resize',fit);document.fonts.ready.then(fit);fit();show(0);
+</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Данила Ушаков, кинооператор</title>
 <link rel="preconnect" href="https://player.vimeo.com">
 <link rel="preconnect" href="https://f.vimeocdn.com">
@@ -105,12 +105,19 @@ body.menu header{visibility:hidden}
 .grid .item{width:calc((100% - 48px)/4)}
 .close{top:6px!important;right:max(10px,env(safe-area-inset-right))!important}
 }
-/* телефон вертикально: просим повернуть */
-#rotate{display:none}
-@media(orientation:portrait) and (max-width:900px) and (pointer:coarse){
-#rotate{display:grid;place-content:center;gap:16px;position:fixed;inset:0;z-index:20;background:#000;text-align:center;padding:24px;font-size:18px}
-#rotate b{font:64px/1 sans-serif}
-dialog[open]{visibility:hidden}
+/* телефон вертикально: та же раскладка, что на ПК */
+@media(orientation:portrait) and (max-width:760px){
+header{grid-template-columns:1fr auto 1fr;gap:6px;padding:calc(16px + env(safe-area-inset-top)) 12px 16px;font-size:10px}
+.logo{order:0;grid-column:auto;font-size:17px}.right{justify-self:end}
+.slide:not(.v) .media{width:max(100cqw,177.78cqh);height:max(100cqh,56.25cqw)}
+.slide:not(.v) .playing .media{width:100cqw;height:56.25cqw}
+h1{top:50%;bottom:auto;transform:translateY(-50%);font-size:6vw}
+.trio h1{top:50%;bottom:auto;font-size:3vw}
+.side{display:block;width:44vw;min-width:0;font-size:11px;bottom:calc(76px + env(safe-area-inset-bottom))}
+.p1{left:4vw}.p2{right:4vw;text-align:right}
+.arrow{top:68%}
+.bar{bottom:calc(20px + env(safe-area-inset-bottom))}
+body.menu header{visibility:hidden}
 }
 </style>
 </head>
@@ -120,7 +127,6 @@ dialog[open]{visibility:hidden}
   <a class="logo" href="https://www.instagram.com/ushackov_danil" target="_blank" rel="noopener">Данила Ушаков</a>
   <nav class="right"><a id="open" href="#contacts">Контакты</a></nav>
 </header>
-<div id="rotate"><b aria-hidden="true">⟳</b>Поверните телефон горизонтально</div>
 <main id="track"></main>
 <dialog id="works" aria-label="Список роликов">
   <button class="close" aria-label="Закрыть">✕</button>
@@ -286,8 +292,6 @@ slides.forEach((s,i)=>s.cells.forEach(c=>{
   b.onclick=()=>{hide($('works'));show(i);play(c)};
   grid.append(b);
 }));
-// повернули вертикально: ставим ролик на паузу
-matchMedia('(orientation:portrait) and (max-width:900px) and (pointer:coarse)').addEventListener('change',e=>{if(e.matches&&active&&!active.classList.contains('paused'))toggle(active)});
 $('sound').onclick=()=>{hands=true;sound=!sound;label();if(active)audio(active.querySelector('iframe'))};
 addEventListener('resize',fit);document.fonts.ready.then(fit);fit();show(0);
 </script>
